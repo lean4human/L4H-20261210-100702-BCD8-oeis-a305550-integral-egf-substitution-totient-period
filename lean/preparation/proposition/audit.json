@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero and the term a₀ are both present. The coefficient equation at zero identifies a₀ with g(0) because the inner series has constant term zero.",
+      "clause": "integer-domains",
+      "conclusion": "These binders allow the periodicity statement for every integral G and every integer sequence with that e.g.f., as in Bala’s generalization.",
+      "definitions": "The function g lists the coefficients of G(t) in order, and the function a lists the terms of the integer sequence whose e.g.f. is specified in the next clause.",
+      "dependencies": "The target uses the natural-number and integer types from Mathlib. Integrality for arbitrary g is witnessed by the fixed bridge at lines 81–86.",
+      "hypotheses": "Both coefficient functions take values in the full ring of integers and may contain negative values. The following e.g.f. equation relates the two functions.",
+      "nonvacuity": "The zero series and zero sequence satisfy these domains and the e.g.f. equation. The fixed coefficient bridge supplies an integer sequence for each integral g.",
+      "quantifiers": "Both G and a are universally quantified, with one integer coefficient or sequence entry for every natural number index, starting at zero.",
+      "scope_and_credit": "Peter Bala’s general sentence on A305550 line 206 supplies the universal scope. The separately stated distinct-part product is one choice of G.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the factorial is one and composition preserves the outer constant coefficient. Every natural factorial is a nonzero rational, so the conversion is reversible at every degree.",
+      "clause": "egf-coefficients",
+      "conclusion": "Coefficientwise equality recovers the full formal e.g.f. and fixes a uniquely, so the final congruence concerns exactly the integer sequence Bala specified.",
+      "definitions": "The rational power series made by PowerSeries.mk has coefficients g(k) cast to ℚ. PowerSeries.coeff extracts the ordinary coefficient of the substituted series in degree n.",
+      "dependencies": "Mathlib provides PowerSeries.mk, coeff and the formal exponential. Upstream egf_shift_eq_stirling_transform uses the same rational coefficient expression.",
+      "hypotheses": "The displayed e.g.f. equation identifies aₙ/n! with [xⁿ]G(eˣ−1) in ℚ for every n. Multiplication by the nonzero rational factorial gives the exact Lean hypothesis.",
+      "nonvacuity": "The fixed bridge expresses each scaled coefficient as an integer cast into ℚ. This gives the required a for any g, including the constant and zero series.",
+      "quantifiers": "Once g and a are fixed, the hypothesis imposes the coefficient identity for every natural degree n before any modulus is chosen.",
+      "scope_and_credit": "The composition G(exp(x) − 1) and the use of an exponential generating function are both explicit in Bala’s general conjecture on A305550 line 206.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inner series contributes no constant term, so degree zero involves the single coefficient g(0). Infinite outer series still give well-defined coefficients in every degree.",
+      "clause": "formal-substitution",
+      "conclusion": "The Lean subst expression denotes the full composition in ℚ[[x]] used in the e.g.f. identity, with all integral outer series admitted by the binder.",
+      "definitions": "PowerSeries.exp ℚ represents the formal exponential over the rationals. The series PowerSeries.exp ℚ - 1 has constant coefficient 1 − 1 = 0.",
+      "dependencies": "The target uses Mathlib’s rational power-series operations. The fixed upstream text proves the vanishing constant coefficient at line 64 and uses it for composition at lines 66–79.",
+      "hypotheses": "The zero constant coefficient follows from the fixed inner series and makes formal composition meaningful degree by degree. Each degree receives contributions from finitely many outer terms.",
+      "nonvacuity": "The formal substitution is defined for every g, including infinite coefficient sequences. The zero choice gives a concrete instance with defined coefficients.",
+      "quantifiers": "The coefficient equation uses the same inner series exp(x) − 1 for every outer integer power series, all sequence terms and all moduli.",
+      "scope_and_credit": "The rational formal setting and zero constant term clarify the meaning of Bala’s expression G(exp(x) − 1) in the general sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The modulus 1 is included, with φ(1) = 1 and one residue class. Positivity excludes the modulus zero and ensures that φ(m) is positive.",
+      "clause": "positive-moduli-and-period",
+      "conclusion": "An eventual period p dividing φ(m) gives the shift by φ(m) by iterating the shift p on the tail. Conversely, φ(m) itself is a positive divisor of φ(m), so the Lean shift supplies the requested period. If “the period” means the least positive eventual period, Euclidean division of any eventual period by the least one makes a positive remainder another eventual period, so the remainder is zero.",
+      "definitions": "Nat.totient m is Euler’s φ(m). Integer casts into ZMod m agree exactly when the two integers have the same residue modulo the positive integer m.",
+      "dependencies": "The interpretation uses positive-modulus equality in ZMod, positivity of Euler’s totient and the elementary composition of shifts on an eventual tail.",
+      "hypotheses": "The sole modulus restriction is positivity. The assumptions allow composite and prime moduli and arbitrary integer values of the e.g.f. coefficients.",
+      "nonvacuity": "For m = 1 the conclusion holds for every sequence in the domain. Constant integer sequences also give concrete instances for every positive m.",
+      "quantifiers": "The conclusion ranges over every natural m with 0 < m, which represents every positive integer modulus in the source. For each m an onset is allowed.",
+      "scope_and_credit": "Bala’s A305550 line 204 supplies the positive-modulus assertion and the divisibility direction. Line 206 extends that same property to every admissible G.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A tail starting at zero is admitted. For every N there is an index n = N, and n + φ(m) is another natural index of the same sequence.",
+      "clause": "eventual-onset-and-congruence",
+      "conclusion": "The target asserts the positive conjecture with an existential onset. The fixed theorem’s condition m ≤ n gives a witness N = m for this same target.",
+      "definitions": "The two terms compared are a(n + φ(m)) and a(n) in ZMod m. The inequality N ≤ n describes the full tail of the zero-indexed sequence.",
+      "dependencies": "The source-to-target correspondence uses the relation between modular congruence and ZMod equality. The pinned general theorem at lines 145–152 supplies a concrete onset for the proof.",
+      "hypotheses": "For a fixed onset the pointwise assumption is only N ≤ n. The e.g.f. identity and positive modulus are the hypotheses in force from the preceding quantifiers.",
+      "nonvacuity": "The tail quantified in Lean is infinite for each finite N, so the existential witness cannot make the congruence vacuous by choosing an empty tail.",
+      "quantifiers": "After g and a satisfy the e.g.f. identity and m is fixed and positive, the target chooses one natural N and requires the congruence at every n ≥ N.",
+      "scope_and_credit": "The eventual claim follows the wording in Bala’s comment, and the stronger bound N = m is credited to the fixed TrureTuring declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "93888f8c7c132bcf9a33b4e0f5fccc684334a3e9e7b452ff06fec6889215ed15",
+  "repository": "lean4human/L4H-20261210-100702-BCD8-oeis-a305550-integral-egf-substitution-totient-period",
+  "reviewer_operation": "site-review-oaVvdTUQh1-Uzv3T07CtClCuTw_EVnwptSjhxaEgGVE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete general conjecture against A305550 COMMENTS lines 202–206, including the preceding sentence that defines its inherited period-divisibility property. Frozen README lines 5–9 and 17 preserve the integer domains, the formal e.g.f. composition, the positive-modulus quantifier and the positive eventual-period conclusion. Target.lean lines 3–11 express the same assertion coefficientwise over ℚ and via the φ(m) shift in ZMod m. The five clauses cover all hypotheses and the complete positive conclusion, with the separately stated A305550 product documented as a specialization.",
+  "source_digest": "f2cbbcac4b0a189736a9025be208285f43547c78ab55b2bc4e44064d8431a441",
+  "target_id": "proposition"
+}

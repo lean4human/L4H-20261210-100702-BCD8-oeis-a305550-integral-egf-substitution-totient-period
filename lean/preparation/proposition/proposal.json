@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $G(t)\\in\\mathbb{Z}[[t]]$ and let $(a_n)_{n\\ge 0}$ be an integer sequence",
+      "id": "integer-domains",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (g a : ℕ → ℤ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose exponential generating function satisfies\n$$\n\\sum_{n\\ge 0}a_n\\frac{x^n}{n!}=G(e^x-1).\n$$",
+      "id": "egf-coefficients",
+      "lean_fragment": "(∀ n : ℕ, (a n : ℚ) =\n      (n.factorial : ℚ) *\n        PowerSeries.coeff n\n          ((PowerSeries.mk (fun k => (g k : ℚ))).subst (PowerSeries.exp ℚ - 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The equality is in $\\mathbb{Q}[[x]]$. The substitution is defined because $e^x-1$ has zero constant term.",
+      "id": "formal-substitution",
+      "lean_fragment": "((PowerSeries.mk (fun k => (g k : ℚ))).subst (PowerSeries.exp ℚ - 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $m$, the sequence $(a_n\\bmod m)_{n\\ge 0}$ is eventually periodic with a positive period dividing $\\varphi(m)$, where $\\varphi$ is Euler’s totient function.",
+      "id": "positive-moduli-and-period",
+      "lean_fragment": "∀ m : ℕ, 0 < m →\n      ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n        (a (n + Nat.totient m) : ZMod m) = (a n : ZMod m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, for each such $m$ there is an index $N\\ge 0$ such that $a_{n+\\varphi(m)}\\equiv a_n\\pmod m$ for all $n\\ge N$.",
+      "id": "eventual-onset-and-congruence",
+      "lean_fragment": "∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n        (a (n + Nat.totient m) : ZMod m) = (a n : ZMod m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5967c69f2bb9308d5cd48b4bc11debc2069519b0",
+  "reading": {
+    "en": {
+      "contribution": "The target gives a coefficientwise formulation over ℚ and writes the eventual common shift as equality in ZMod m. It records the complete positive conjecture for every positive modulus.",
+      "credit": "Peter Bala posed the conjecture in the July 8, 2022 COMMENTS entry on OEIS A305550. The pinned TrureTuring general theorem proves it with onset m.",
+      "motivation": "Bala extends the period-divisibility pattern of the distinct-part product e.g.f. A305550 to all e.g.f.s obtained by substituting exp(x) − 1 into an integral power series.",
+      "statement": "Let $G(t)\\in\\mathbb{Z}[[t]]$ and let $(a_n)_{n\\ge 0}$ be an integer sequence whose exponential generating function satisfies\n$$\n\\sum_{n\\ge 0}a_n\\frac{x^n}{n!}=G(e^x-1).\n$$\nProve that for every positive integer $m$, the sequence $(a_n\\bmod m)_{n\\ge 0}$ is eventually periodic with a positive period dividing $\\varphi(m)$, where $\\varphi$ is Euler’s totient function. Equivalently, for each such $m$ there is an index $N\\ge 0$ such that $a_{n+\\varphi(m)}\\equiv a_n\\pmod m$ for all $n\\ge N$.",
+      "title": "Bala’s conjecture on totient periods for integral e.g.f. substitutions"
+    },
+    "zh": {
+      "contribution": "冻结目标在有理数上逐项表达指数生成函数等式，再用 ZMod m 中的等式刻画最终的欧拉函数位移，覆盖所有正整数模数。",
+      "credit": "Peter Bala 在 OEIS A305550 的 2022 年 7 月 8 日评论中提出一般猜想。固定的 TrureTuring 一般定理给出证明及从 m 起成立的界。",
+      "motivation": "Bala 将 A305550 互异部件分拆乘积所生成数列的周期整除现象，推广到把 exp(x) − 1 代入任意整系数形式幂级数所生成的整数数列。",
+      "statement": "设 $G(t)\\in\\mathbb{Z}[[t]]$，并设整数数列 $(a_n)_{n\\ge 0}$ 的指数生成函数满足\n$$\n\\sum_{n\\ge 0}a_n\\frac{x^n}{n!}=G(e^x-1).\n$$\n证明对每个正整数 $m$，数列 $(a_n\\bmod m)_{n\\ge 0}$ 最终是周期的，且有一个整除 $\\varphi(m)$ 的正周期，其中 $\\varphi$ 是欧拉函数。等价地，对每个这样的 $m$，存在指标 $N\\ge 0$，使得对所有 $n\\ge N$ 都有 $a_{n+\\varphi(m)}\\equiv a_n\\pmod m$。",
+      "title": "Bala 关于整系数幂级数代入的欧拉函数周期猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-100702-BCD8-oeis-a305550-integral-egf-substitution-totient-period",
+  "review_scope": {
+    "boundary_cases": "Index zero and modulus one are included. The factorial at zero is one, the inner series has zero constant coefficient, and reduction modulo one has a single class.",
+    "correspondence": {
+      "conclusion": "For each positive m there is a natural N such that for every n ≥ N the terms at n + φ(m) and n give equal classes in ZMod m.",
+      "correspondence": "Comparing formal coefficients and multiplying by n! gives the Lean hypothesis. A positive period dividing φ(m) gives the φ(m) shift by iteration. The φ(m) shift gives a positive period dividing φ(m), with the least period also dividing φ(m).",
+      "definitions": "The functions g and a encode an integer formal power series and an integer sequence indexed by ℕ. Rational formal substitution gives the coefficient identity, and Nat.totient gives Euler’s totient.",
+      "hypotheses": "For all degrees the scaled rational coefficients of the composition equal the corresponding integer sequence entries. The inner series has zero constant term. The modulus is arbitrary and positive.",
+      "reviewer": "site-review-oaVvdTUQh1-Uzv3T07CtClCuTw_EVnwptSjhxaEgGVE",
+      "scope": "The general paragraph of the OEIS comment is the sole target. The separately stated A305550 product is obtained by taking G(t) to be the distinct-part product. The positive conjecture is registered with Bala’s attribution.",
+      "source_statement": "OEIS A305550 COMMENTS lines 202–206 attribute the period-divisibility conjecture to Peter Bala on July 8, 2022. The final paragraph applies the same property to every integer e.g.f. G(exp(x) − 1) with integral G."
+    },
+    "dependencies": "The target imports Mathlib and uses its formal power series, factorial, totient and residue classes. The later proof cites the fixed TrureTuring general theorem and identifies the given sequence via Rat.num.",
+    "domains": "The coefficient index, sequence index, modulus and onset use natural numbers, with positivity imposed on the modulus. Coefficients and sequence values are integers, and the formal equality is over the rationals.",
+    "nonvacuity": "The zero integer series and sequence satisfy the e.g.f. condition, and the pinned coefficient bridge makes the factorial-scaled composition integral for every g. Each eventual tail has infinitely many natural indices.",
+    "preparer": "site-publication-5967c69f2bb9308d5cd48b4bc11debc2069519b0",
+    "reviewer": "site-review-oaVvdTUQh1-Uzv3T07CtClCuTw_EVnwptSjhxaEgGVE",
+    "source_sha256": "f2cbbcac4b0a189736a9025be208285f43547c78ab55b2bc4e44064d8431a441",
+    "target_digest": "7d4fae4d40253c82847d5a903fc29af6ed73e55ab5055b862a21f02187e1e286"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A305550, COMMENTS, Peter Bala’s comment dated July 8, 2022. The paragraph beginning “More generally, we conjecture” extends the preceding period-divisibility assertion from A305550 to all integer sequences of the specified form.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed the general conjecture in the dated OEIS comment. TrureTuring contributors proved it in D5.S1.Recurrence.Periodic.IntegralEgfTotientPeriod.bala_conjecture_egf_general at commit 1161e97e2525bf5f234321685d4420c8c52f30a4, with the explicit onset n ≥ m for each positive modulus m.",
+    "revision": "5967c69f2bb9308d5cd48b4bc11debc2069519b0",
+    "sha256": "f2cbbcac4b0a189736a9025be208285f43547c78ab55b2bc4e44064d8431a441"
+  },
+  "source_digest": "f2cbbcac4b0a189736a9025be208285f43547c78ab55b2bc4e44064d8431a441",
+  "sources": {
+    "README.md": {
+      "sha256": "f2cbbcac4b0a189736a9025be208285f43547c78ab55b2bc4e44064d8431a441"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (g a : ℕ → ℤ),\n    (∀ n : ℕ, (a n : ℚ) =\n      (n.factorial : ℚ) *\n        PowerSeries.coeff n\n          ((PowerSeries.mk (fun k => (g k : ℚ))).subst (PowerSeries.exp ℚ - 1))) →\n    ∀ m : ℕ, 0 < m →\n      ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n        (a (n + Nat.totient m) : ZMod m) = (a n : ZMod m)\n",
+    "state": "preparing",
+    "target_digest": "7d4fae4d40253c82847d5a903fc29af6ed73e55ab5055b862a21f02187e1e286"
+  },
+  "target_id": "proposition"
+}
