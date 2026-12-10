@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-100702-BCD8-oeis-a305550-integral-egf-substitution-totient-period",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $G(t)\\in\\mathbb{Z}[[t]]$ and let $(a_n)_{n\\ge 0}$ be an integer sequence whose exponential generating function satisfies\n$$\n\\sum_{n\\ge 0}a_n\\frac{x^n}{n!}=G(e^x-1).\n$$\nProve that for every positive integer $m$, the sequence $(a_n\\bmod m)_{n\\ge 0}$ is eventually periodic with a positive period dividing $\\varphi(m)$, where $\\varphi$ is Euler’s totient function. Equivalently, for each such $m$ there is an index $N\\ge 0$ such that $a_{n+\\varphi(m)}\\equiv a_n\\pmod m$ for all $n\\ge N$.",
+          "title": "Bala’s conjecture on totient periods for integral e.g.f. substitutions",
+          "value": "The conjecture gives a common eventual period $\\varphi(m)$ modulo $m$ across all integral choices of $G$, including the distinct-part product that gives A305550."
+        },
+        "zh": {
+          "statement": "设 $G(t)\\in\\mathbb{Z}[[t]]$，并设整数数列 $(a_n)_{n\\ge 0}$ 的指数生成函数满足\n$$\n\\sum_{n\\ge 0}a_n\\frac{x^n}{n!}=G(e^x-1).\n$$\n证明对每个正整数 $m$，数列 $(a_n\\bmod m)_{n\\ge 0}$ 最终是周期的，且有一个整除 $\\varphi(m)$ 的正周期，其中 $\\varphi$ 是欧拉函数。等价地，对每个这样的 $m$，存在指标 $N\\ge 0$，使得对所有 $n\\ge N$ 都有 $a_{n+\\varphi(m)}\\equiv a_n\\pmod m$。",
+          "title": "Bala 关于整系数幂级数代入的欧拉函数周期猜想",
+          "value": "猜想给出仅依赖模数 $m$ 的共同最终周期 $\\varphi(m)$，适用于所有整系数 $G$，包括生成 A305550 的互异部件分拆乘积。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A305550, COMMENTS, Peter Bala’s comment dated July 8, 2022. The paragraph beginning “More generally, we conjecture” extends the preceding period-divisibility assertion from A305550 to all integer sequences of the specified form.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala posed the general conjecture in the dated OEIS comment. TrureTuring contributors proved it in D5.S1.Recurrence.Periodic.IntegralEgfTotientPeriod.bala_conjecture_egf_general at commit 1161e97e2525bf5f234321685d4420c8c52f30a4, with the explicit onset n ≥ m for each positive modulus m.",
+        "revision": "5967c69f2bb9308d5cd48b4bc11debc2069519b0",
+        "sha256": "f2cbbcac4b0a189736a9025be208285f43547c78ab55b2bc4e44064d8431a441"
+      },
+      "state": "preparing",
+      "target_digest": "7d4fae4d40253c82847d5a903fc29af6ed73e55ab5055b862a21f02187e1e286"
+    }
+  }
 }
