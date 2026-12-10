@@ -24,6 +24,30 @@
           "value": "猜想给出仅依赖模数 $m$ 的共同最终周期 $\\varphi(m)$，适用于所有整系数 $G$，包括生成 A305550 的互异部件分拆乘积。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero and modulus one are included. The factorial at zero is one, the inner series has zero constant coefficient, and reduction modulo one has a single class.",
+        "correspondence": {
+          "conclusion": "For each positive m there is a natural N such that for every n ≥ N the terms at n + φ(m) and n give equal classes in ZMod m.",
+          "correspondence": "Comparing formal coefficients and multiplying by n! gives the Lean hypothesis. A positive period dividing φ(m) gives the φ(m) shift by iteration. The φ(m) shift gives a positive period dividing φ(m), with the least period also dividing φ(m).",
+          "definitions": "The functions g and a encode an integer formal power series and an integer sequence indexed by ℕ. Rational formal substitution gives the coefficient identity, and Nat.totient gives Euler’s totient.",
+          "hypotheses": "For all degrees the scaled rational coefficients of the composition equal the corresponding integer sequence entries. The inner series has zero constant term. The modulus is arbitrary and positive.",
+          "reviewer": "site-review-oaVvdTUQh1-Uzv3T07CtClCuTw_EVnwptSjhxaEgGVE",
+          "scope": "The general paragraph of the OEIS comment is the sole target. The separately stated A305550 product is obtained by taking G(t) to be the distinct-part product. The positive conjecture is registered with Bala’s attribution.",
+          "source_statement": "OEIS A305550 COMMENTS lines 202–206 attribute the period-divisibility conjecture to Peter Bala on July 8, 2022. The final paragraph applies the same property to every integer e.g.f. G(exp(x) − 1) with integral G."
+        },
+        "dependencies": "The target imports Mathlib and uses its formal power series, factorial, totient and residue classes. The later proof cites the fixed TrureTuring general theorem and identifies the given sequence via Rat.num.",
+        "domains": "The coefficient index, sequence index, modulus and onset use natural numbers, with positivity imposed on the modulus. Coefficients and sequence values are integers, and the formal equality is over the rationals.",
+        "evidence": {
+          "audit_sha256": "97c6a2fcc5b6872e5efcbf1b501ed87f828f428e6d0d4a397dc924c5f5454bfa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "93888f8c7c132bcf9a33b4e0f5fccc684334a3e9e7b452ff06fec6889215ed15"
+        },
+        "nonvacuity": "The zero integer series and sequence satisfy the e.g.f. condition, and the pinned coefficient bridge makes the factorial-scaled composition integral for every g. Each eventual tail has infinitely many natural indices.",
+        "preparer": "site-publication-5967c69f2bb9308d5cd48b4bc11debc2069519b0",
+        "reviewer": "site-review-oaVvdTUQh1-Uzv3T07CtClCuTw_EVnwptSjhxaEgGVE",
+        "source_sha256": "f2cbbcac4b0a189736a9025be208285f43547c78ab55b2bc4e44064d8431a441",
+        "target_digest": "7d4fae4d40253c82847d5a903fc29af6ed73e55ab5055b862a21f02187e1e286"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "5967c69f2bb9308d5cd48b4bc11debc2069519b0",
         "sha256": "f2cbbcac4b0a189736a9025be208285f43547c78ab55b2bc4e44064d8431a441"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7d4fae4d40253c82847d5a903fc29af6ed73e55ab5055b862a21f02187e1e286"
     }
   }
